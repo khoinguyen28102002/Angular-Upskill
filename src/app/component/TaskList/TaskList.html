@@ -10,8 +10,56 @@
     <h2>Task List</h2>
     <button type="button" class="btn primary" (click)="createTask()">Add Task</button>
   </div>
+  <div class="flex justify-content-between">
+    <div class="flex flex-wrap gap-4">
+      <div class="flex items-center">
+        <p-radiobutton value="all" [(ngModel)]="filterStatus" inputId="option1" />
+        <label for="option1" class="ml-2">All</label>
+      </div>
+
+      <div class="flex items-center">
+          <p-radiobutton value="to-do" [(ngModel)]="filterStatus" inputId="option2" />
+          <label for="option2" class="ml-2">To Do</label>
+      </div>
+
+      <div class="flex items-center">
+          <p-radiobutton value="blocked" [(ngModel)]="filterStatus" inputId="option3" />
+          <label for="option3" class="ml-2">Blocked</label>
+      </div>
+
+      <div class="flex items-center">
+          <p-radiobutton value="in-progress" [(ngModel)]="filterStatus" inputId="option4" />
+          <label for="option4" class="ml-2">In Progress</label>
+      </div>
+
+      <div class="flex items-center">
+          <p-radiobutton value="completed" [(ngModel)]="filterStatus" inputId="option5" />
+          <label for="option5" class="ml-2">Completed</label>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <label for="search">Search tasks</label>
+      <input type="text" [(ngModel)]="searchTerm" />
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-4 mt-3">
+    <div class="flex align-items-center">
+      <h4 class="m-0">Total tasks:</h4>
+      <p class="m-0 ml-2">{{ totalTasks() }}</p>
+    </div>
+
+    <div class="flex align-items-center">
+      <h4 class="m-0">Pending tasks:</h4>
+      <p class="m-0 ml-2">{{ pendingTasks() }}</p>
+    </div>
+
+    <div class="flex align-items-center">
+      <h4 class="m-0">Completed tasks:</h4>
+      <p class="m-0 ml-2">{{ completedTasks() }}</p>
+    </div>
+  </div>
   <ul>
-    @for (task of tasks; track task.id) {
+    @for (task of filteredTasks(); track task.id) {
       <li class="task-item cursor-pointer">
         <app-task-item
           [task]="task"
@@ -26,6 +74,6 @@
 
 @if (isLoading) {
   <p class="request-status" role="status">Loading tasks...</p>
-}  @else if (!errorMessage && tasks.length === 0) {
+}  @else if (!errorMessage && filteredTasks().length === 0) {
   <p class="request-status">No tasks yet. Add one to get started.</p>
 }

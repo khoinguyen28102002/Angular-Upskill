@@ -1,14 +1,20 @@
-import { ChangeDetectorRef, Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, effect, EventEmitter, inject, Input, Output, signal } from '@angular/core';
 import { TaskItem } from '../TaskItem/TaskItem';
 import { Task } from '../task.model';
 import { Router } from '@angular/router';
 import { TaskService } from '../../services/task.service';
-import { finalize } from 'rxjs';
+import { catchError, combineLatest, debounceTime, distinctUntilChanged, finalize, of, Subject, switchMap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+
+type TaskStatus = 'all' | 'to-do' | 'blocked' | 'in-progress' | 'completed';
+
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [TaskItem],
+  imports: [TaskItem, RadioButtonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './TaskList.html',
   styleUrls: ['./TaskList.css']
 })
@@ -21,10 +27,59 @@ export class TaskList {
   @Output() toggle = new EventEmitter<number>();
   @Output() taskSelected = new EventEmitter<number>();
 
-  tasks: Task[] = [];
+  constructor() {
+    effect(() => {
+      this.totalTasks.set(this.filteredTasks().length);
+      this.completedTasks.set(this.filteredTasks().filter(task => task.done).length);
+      localStorage.setItem('filterStatus', this.filterStatus());      
+    });
+    this.filterStatus.set(localStorage.getItem('filterStatus') as TaskStatus || 'all');
+  }
+
   isLoading = true;
   isSavingChanges = false;
   errorMessage = '';
+
+  searchTerm = signal<string>('');
+  refersh$ = new Subject<void>();
+  tasks = toSignal(
+    combineLatest([
+      toObservable(this.searchTerm).pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+      ),
+      this.refersh$.pipe()
+    ]).pipe(
+      switchMap(([term]) => {
+        return this.taskService.searchTasks(term).pipe(
+          catchError((error: HttpErrorResponse) => {
+            this.setError(error);
+            return of([]);
+          }),
+          finalize(() => {
+            this.isLoading = false;
+            this.changeDetector.markForCheck();
+          })
+        );
+      })
+    ),
+    {initialValue: []}
+  )
+
+  totalTasks = signal<number>(0);
+  completedTasks = signal<number>(0);
+  pendingTasks = computed(() => this.totalTasks() - this.completedTasks());
+
+  filterStatus = signal<TaskStatus>('all');
+
+
+  filteredTasks = computed(() => {
+    const results = this.tasks().filter(task => {
+      if (this.filterStatus() === 'all') return true;
+      return task.status === this.filterStatus();
+    });
+    return results;
+  });
 
   ngOnInit(){
     this.loadTasks();
@@ -36,21 +91,25 @@ export class TaskList {
   loadTasks(): void {
     this.isLoading = true;
     this.errorMessage = '';
-    this.taskService.getTasks()
-      .pipe(finalize(() => {
-        this.isLoading = false;
-        this.changeDetector.markForCheck();
-      }))
-      .subscribe({
-        next: (tasks) => this.tasks = tasks,
-        error: (error: HttpErrorResponse) => this.setError(error)
-      });
+    // this.taskService.getTasks()
+    //   .pipe(finalize(() => {
+    //     this.isLoading = false;
+    //     this.changeDetector.markForCheck();
+    //   }))
+    //   .subscribe({
+    //     next: (tasks) => {
+    //       this.tasks.set(tasks);
+    //       console.log('Tasks loaded:', this.tasks());
+    //     },
+    //     error: (error: HttpErrorResponse) => this.setError(error)
+    //   });
+    this.refersh$.next();
   }
 
   onToggle(taskId: number): void {
     if (this.isSavingChanges) return;
 
-    const task = this.tasks.find(({ id }) => id === taskId);
+    const task = this.tasks().find(({ id }) => id === taskId);
     if (!task) return;
 
     this.isSavingChanges = true;
@@ -61,11 +120,7 @@ export class TaskList {
         this.changeDetector.markForCheck();
       }))
       .subscribe({
-        next: (updatedTask) => {
-          this.tasks = this.tasks.map((current) =>
-            current.id === taskId ? updatedTask : current
-          );
-        },
+        next: () => this.refersh$.next(),
         error: (error: HttpErrorResponse) => this.setError(error)
       });
   }

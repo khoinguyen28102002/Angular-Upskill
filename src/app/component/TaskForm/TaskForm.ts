@@ -132,6 +132,7 @@ export class TaskForm implements CanLeave {
 
     const trimmedTitle = title.trim();
     if (!trimmedTitle) return;
+    console.log('Editing task with ID:', this.taskId, 'status:', formControl.status.value, 'description:', formControl.description.value);
 
     this.taskService.updateTask({
       id: this.taskId!,

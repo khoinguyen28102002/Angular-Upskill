@@ -37,3 +37,6 @@ h2 {
     background: #1d4ed8;
     color: #ffffff;
 }
+ul {
+    padding-left: 0;
+}

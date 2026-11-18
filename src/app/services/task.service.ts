@@ -16,6 +16,10 @@ export class TaskService {
     return this.http.get<Task>(`${this.tasksUrl}/${id}`);
   }
 
+  searchTasks(term: string): Observable<Task[]> {
+    return this.http.get<Task[]>(`${this.tasksUrl}?q=${term}`);
+  }
+
   createTask(task: NewTask): Observable<Task> {
     return this.http.post<Task>(this.tasksUrl, task);
   }
