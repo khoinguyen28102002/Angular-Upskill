@@ -28,17 +28,25 @@
       "id": 4,
       "title": "Structural directives and the newer @if / @for / @switch control-flow syntax",
       "done": false,
-      "status": "in-progress",
+      "status": "to-do",
       "description": "Learn about structural directives and the newer @if / @for / @switch control-flow syntax.",
       "createdAt": "2026-10-18T14:32:13.678+07:00"
     },
     {
       "id": 5,
       "title": "Scaffold a \"Task Tracker\" app skeleton with 3 components",
-      "done": true,
-      "status": "completed",
+      "done": false,
+      "status": "to-do",
       "description": "Scaffold a \"Task Tracker\" app skeleton with 3 components.",
       "createdAt": "2026-10-19T19:32:13.678+07:00"
+    },
+    {
+      "title": "test store service",
+      "done": false,
+      "status": "in-progress",
+      "description": "Nguyen test",
+      "createdAt": "2026-11-18T09:22:20.886Z",
+      "id": 6
     }
   ]
 }

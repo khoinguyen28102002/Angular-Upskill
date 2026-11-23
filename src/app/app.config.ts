@@ -6,6 +6,10 @@ import { routes } from './app.routes';
 import { authInterceptor } from './services/auth.interceptor';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
+import { provideStore } from '@ngrx/store';
+import { taskReducer } from './store/filter-tasks/filter-tasks.reducer';
+import { provideEffects } from '@ngrx/effects';
+import { TaskEffects } from './store/filter-tasks/filter-tasks.effect';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,5 +24,7 @@ export const appConfig: ApplicationConfig = {
         // }
       }
     }),
+    provideStore({tasks: taskReducer}),
+    provideEffects(TaskEffects)
   ]
 };

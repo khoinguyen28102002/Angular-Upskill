@@ -1,5 +1,5 @@
 <div class="form-container">
-  <h2>Add New Task</h2>
+  <h2>{{ formTitle }}</h2>
   <form [formGroup]="taskForm" (ngSubmit)="submit()">
     <div class="form-grid">
       <label for="task-title">
@@ -24,7 +24,7 @@
     </div>
     <div class="form-actions">
       <p-button label="Reset" severity="info"(click)="resetForm()"/>
-      <p-button label="Save" severity="success" type="submit" [disabled]="isInvalidForm || isSavingChanges" />
+      <p-button label="Save" severity="success" type="submit" [disabled]="isInvalidForm || taskStoreService.saving()" />
       <p-button label="Cancel" severity="danger" type="button" (click)="onCancel()" />
     </div>
     
