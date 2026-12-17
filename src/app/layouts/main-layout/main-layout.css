@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8faff;
+}
+
+.main-layout {
+  min-height: 100vh;
+}
+
+.main-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e4eaf3;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 18px rgba(29, 50, 80, 0.04);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  color: #16213a;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.layout-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:host ::ng-deep .layout-actions .p-menubar {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+:host ::ng-deep .layout-actions .p-menubar-root-list {
+  gap: 0.25rem;
+}
+
+:host ::ng-deep .layout-actions .p-menuitem-link {
+  border-radius: 8px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .layout-actions .p-menuitem-link:hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.cart-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #dbe5f2;
+  border-radius: 9px;
+  color: #334155;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cart-button:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+@media (max-width: 640px) {
+  .main-layout {
+    padding: 0 0.5rem 1.5rem;
+  }
+
+  .main-header {
+    padding: 0.75rem;
+  }
+
+  .brand span:last-child {
+    display: none;
+  }
+
+  .layout-actions {
+    gap: 0.4rem;
+  }
+
+  :host ::ng-deep .layout-actions .p-menuitem-text {
+    display: none;
+  }
+
+  :host ::ng-deep .layout-actions .p-menuitem-link {
+    padding: 0.65rem;
+  }
+
+  .cart-button span {
+    display: none;
+  }
+}

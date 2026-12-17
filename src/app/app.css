@@ -1,0 +1,11 @@
+.page{
+  background-color: #F8F9FF;
+  min-height: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  width: 100%;
+}

@@ -1,0 +1,17 @@
+<main class="main-layout">
+  <header class="main-header">
+    <button class="brand" type="button" (click)="goTo('/products')">
+      <span>Mini Store</span>
+    </button>
+    <div class="layout-actions">
+      <button pButton type="button" class="cart-button" severity="secondary" (click)="goTo('/cart')">
+        <i class="pi pi-shopping-cart"></i>
+        <span>Cart</span>
+        <p-badge [value]="cartStore.count().toString()" severity="info"></p-badge>
+      </button>
+    </div>
+  </header>
+  
+  <router-outlet></router-outlet>
+</main>
+<p-toast position="top-right" />

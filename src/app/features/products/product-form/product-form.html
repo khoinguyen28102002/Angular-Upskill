@@ -1,0 +1,35 @@
+<div class="form-container">
+  <h2>Edit Product</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <label for="product-title">
+        <h3 class="m-0">Product title</h3>
+        <input formControlName="title" />
+      </label>
+      <label for="product-category">
+        <h3 class="m-0">Product category</h3>
+        <p-select 
+          [options]="categoryOptions"
+          optionLabel="label"
+          optionValue="value"
+          formControlName="category"
+          placeholder="Select a category">
+        </p-select>
+      </label>
+      <label for="product-price">
+        <h3 class="m-0">Product price</h3>
+        <input formControlName="price" type="number" step="0.01" />
+      </label>
+      <label for="product-description">
+        <h3 class="m-0">Product description</h3>
+        <textarea formControlName="description" rows="4"></textarea>
+      </label>
+    
+    </div>
+    <div class="form-actions">
+      <p-button label="Save" severity="success" type="submit" [disabled]="isInvalidForm() || isSavingChanges" />
+      <p-button label="Cancel" severity="danger" type="button" (click)="onCancel()" />
+    </div>
+    
+  </form>
+</div>

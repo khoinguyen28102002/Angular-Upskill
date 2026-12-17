@@ -1,0 +1,77 @@
+<section class="detail-page">
+  <div class="action-header">
+    <button class="back-link link-button" type="button" (click)="goToProducts()">
+      <i class="pi pi-arrow-left"></i> Back to products
+    </button>
+    <button class="edit-link link-button" type="button" (click)="goToEditProduct()">
+      <i class="pi pi-pencil"></i> Edit product
+    </button>
+  </div>
+  @if (loading()) {
+    <div class="detail-state"><i class="pi pi-spin pi-spinner"></i> Loading product...</div>
+  } @else if (error()) {
+    <div class="detail-state error-state">
+      <i class="pi pi-exclamation-circle"></i><span>{{ error() }}</span>
+      <button pButton type="button" label="Try again" (click)="loadProduct()"></button>
+    </div>
+  } @else if (product(); as item) {
+    <div class="product-detail">
+      <div class="gallery">
+        <div class="main-image"><img [src]="selectedImage()" [alt]="item.title" /></div>
+        <div class="thumbnails">
+          @for (image of item.images; track image) {
+            <button
+              type="button"
+              [class.active]="selectedImage() === image"
+              (click)="selectedImage.set(image)"
+            >
+              <img [src]="image" [alt]="item.title" />
+            </button>
+          }
+        </div>
+      </div>
+      <div class="product-info">
+        <span class="category">{{ item.category }}</span>
+        <h1>{{ item.title }}</h1>
+        <div class="rating">
+          <i class="pi pi-star-fill"></i> {{ item.rating | number: '1.1-1' }}
+          <span>({{ item.stock }} in stock)</span>
+        </div>
+        <div class="detail-price">
+          <strong>${{ discountPrice(item) | number: '1.2-2' }}</strong>
+          @if (item.discountPercentage > 0) {
+            <del>${{ item.price | number: '1.2-2' }}</del>
+          }
+        </div>
+        <p class="description">{{ item.description }}</p>
+        <div class="meta-list">
+          @if (item.brand) {
+            <div>
+              <span>Brand</span><strong>{{ item.brand }}</strong>
+            </div>
+          }
+          <div>
+            <span>Category</span><strong>{{ item.category }}</strong>
+          </div>
+          <div>
+            <span>Availability</span
+            ><strong>{{ item.stock > 0 ? 'In stock' : 'Out of stock' }}</strong>
+          </div>
+        </div>
+        <button
+          pButton
+          type="button"
+          label="Add to cart"
+          icon="pi pi-shopping-cart"
+          [disabled]="item.stock === 0"
+          (click)="addToCart(item)">
+        </button>
+        @if (cartStore.count() > 0) {
+          <button class="cart-hint link-button" type="button" (click)="goToCart()">
+            View cart ({{ cartStore.count() }} items)
+          </button>
+        }
+      </div>
+    </div>
+  }
+</section>

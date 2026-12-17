@@ -1,0 +1,99 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+}
+
+.login-page {
+  width: min(350px, 100%);
+}
+
+.login-page :is(.p-card, form) {
+  width: 100%;
+}
+
+.login-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-page header {
+  text-align: center;
+}
+
+.login-page header > span {
+  color: #64748b;
+}
+
+.p-card header div span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.login-page h2 {
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.login-page form > div,
+.login-page form > div > div {
+  width: 100%;
+}
+
+.login-page label {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.login-page :is(input, p-password, p-iconfield, .p-password, .p-icon-field) {
+  width: 100%;
+  height: 52px;
+}
+
+.login-page :is(input, p-password input, .p-password-input) {
+  box-sizing: border-box;
+}
+
+.login-page ::ng-deep p-password .p-password-input {
+  width: 100%;
+}
+
+.login-page p-iconfield {
+  display: flex;
+}
+
+.login-page p-button {
+  width: 100%;
+}
+
+.login-page p-button ::ng-deep button {
+  width: 100%;
+  height: 50px;
+  font-weight: 600;
+}
+
+.demo-account {
+  margin-top: -4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.demo-account strong {
+  display: block;
+  color: #1e3a5f;
+  font-size: 14px;
+}

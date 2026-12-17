@@ -1,0 +1,68 @@
+<section class="cart-page">
+  <div class="cart-heading">
+    <div>
+      <h1>Shopping cart</h1>
+    </div>
+    <button class="text-button" type="button" (click)="goToProducts()">Continue shopping</button>
+  </div>
+  @if (!cartStore.items().length) {
+    <div class="empty-cart">
+      <i class="pi pi-shopping-cart"></i>
+      <h2>Your cart is empty</h2>
+      <p>Add a product to get started.</p>
+      <button pButton type="button" label="Browse products" (click)="goToProducts()"></button>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (item of cartStore.items(); track item.product.id) {
+          <div class="cart-item">
+            <img [src]="item.product.thumbnail" [alt]="item.product.title" />
+            <div class="item-info">
+              <button class="item-title" type="button" (click)="goToProduct(item.product.id)">
+                {{ item.product.title }}
+              </button>
+              <span>{{ item.product.category }}</span>
+              <strong>${{ cartStore.price(item.product) | number: '1.2-2' }}</strong>
+            </div>
+            <div class="quantity">
+              <button type="button" (click)="cartStore.decrease(item.product.id)">-</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="cartStore.add(item.product)">+</button>
+            </div>
+            <strong class="item-total">
+              ${{ cartStore.price(item.product) * item.quantity | number: '1.2-2' }}
+            </strong>
+            <button
+              class="remove-button"
+              type="button"
+              aria-label="Remove item"
+              (click)="cartStore.remove(item.product.id)"
+            >
+              <i class="pi pi-trash"></i>
+            </button>
+          </div>
+        }
+      </div>
+      <div class="summary">
+        <h2>Order summary</h2>
+        <div>
+          <span>Items ({{ cartStore.count() }})</span>
+          <strong>${{ cartStore.total() | number: '1.2-2' }}</strong>
+        </div>
+        <div class="summary-total">
+          <span>Total</span><strong>${{ cartStore.total() | number: '1.2-2' }}</strong>
+        </div>
+        <button pButton type="button" label="Checkout" [disabled]="true"></button>
+        <button
+          pButton
+          class="clear-button"
+          type="button"
+          label="Clear cart"
+          severity="secondary"
+          (click)="cartStore.clear()">
+        </button>
+      </div>
+    </div>
+  }
+</section>

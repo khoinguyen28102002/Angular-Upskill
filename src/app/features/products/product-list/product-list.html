@@ -1,0 +1,105 @@
+<section class="products-page">
+  <div class="page-heading">
+    <form class="search-form" (ngSubmit)="submitSearch()">
+      <i class="pi pi-search"></i>
+      <input pInputText name="search" [(ngModel)]="search" placeholder="Search products..." />
+      <button pButton type="submit" label="Search"></button>
+    </form>
+  </div>
+
+  @if (loading()) {
+    <div class="state-message">
+      <i class="pi pi-spin pi-spinner"></i>
+      Loading products...
+    </div>
+  } @else if (error()) {
+    <div class="state-message error-state">
+      <i class="pi pi-exclamation-circle"></i>
+      <span>{{ error() }}</span>
+      <button pButton type="button" label="Try again" (click)="loadProducts()"></button>
+    </div>
+  } @else if (!products().length) {
+    <div class="state-message">
+      <i class="pi pi-search"></i>
+      No products found
+    </div>
+  } @else {
+    <div class="results-bar">
+      <span>{{ total() }} products</span>
+      <span>Page {{ page() + 1 }} of {{ pageCount() }}</span>
+    </div>
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <div class="product-card">
+          <button
+            class="product-image product-link-button"
+            type="button"
+            (click)="goToProduct(product.id)"
+          >
+            <img [src]="product.thumbnail" [alt]="product.title" loading="lazy" />
+            @if (product.discountPercentage > 0) {
+              <span class="discount-badge"
+                >-{{ product.discountPercentage | number: '1.0-0' }}%</span
+              >
+            }
+          </button>
+          <div class="product-content">
+            <span class="category">{{ product.category }}</span>
+            <h2>{{ product.title }}</h2>
+            <div class="rating">
+              <i class="pi pi-star-fill"></i> {{ product.rating | number: '1.1-1' }}
+            </div>
+            <div class="price-row">
+              <strong>${{ discountPrice(product) | number: '1.2-2' }}</strong>
+              @if (product.discountPercentage > 0) {
+                <del>${{ product.price | number: '1.2-2' }}</del>
+              }
+            </div>
+            <button
+              class="details-link details-button"
+              type="button"
+              (click)="goToProduct(product.id)"
+            >
+              View details <i class="pi pi-arrow-right"></i>
+            </button>
+            <button
+              pButton
+              class="add-button"
+              type="button"
+              label="Add to cart"
+              icon="pi pi-shopping-cart"
+              (click)="addToCart(product)"
+            ></button>
+          </div>
+        </div>
+      }
+    </div>
+    <nav class="pagination" aria-label="Product pages">
+      <button
+        pButton
+        class="p-button-text"
+        type="button"
+        icon="pi pi-angle-left"
+        [disabled]="page() === 0"
+        (click)="changePage(page() - 1)"
+      ></button>
+      @for (pageNumber of [].constructor(pageCount()); track $index) {
+        <button
+          pButton
+          type="button"
+          [label]="($index + 1).toString()"
+          [outlined]="page() !== $index"
+          (click)="changePage($index)"
+        ></button>
+      }
+      <button
+        pButton
+        class="p-button-text"
+        type="button"
+        icon="pi pi-angle-right"
+        [disabled]="page() === pageCount() - 1"
+        (click)="changePage(page() + 1)"
+      ></button>
+    </nav>
+  }
+</section>

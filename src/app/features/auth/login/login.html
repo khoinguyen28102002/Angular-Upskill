@@ -1,0 +1,55 @@
+<section class="login-page">
+  <p-card class="w-full">
+    <header class="flex flex-column align-items-center mb-3">
+      <div class="flex flex-column gap-2 align-items-center mb-2">
+        <span class="pi pi-shopping-bag"></span>
+        <h2 class="m-0">Mini Store</h2>
+      </div>
+      <span>Welcome back! Please sign in.</span>
+    </header>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="flex flex-column gap-2">
+        <div class="flex flex-column gap-2">
+          <label for="username">Username</label>
+          <p-iconfield>
+            <p-inputicon class="pi pi-user" />
+            <input
+              id="username"
+              type="text"
+              pInputText
+              formControlName="username"
+              placeholder="Enter your username..."
+            />
+          </p-iconfield>
+        </div>
+        <div class="flex flex-column gap-2">
+          <label for="password">Password</label>
+          <p-iconfield>
+            <p-inputicon class="pi pi-lock" />
+            <p-password
+              formControlName="password"
+              [toggleMask]="true"
+              placeholder="*********"
+            />
+          </p-iconfield>
+        </div>
+      </div>
+      <p-button
+        type="submit"
+        severity="info"
+        [disabled]="loginForm.invalid || authStore.loading()"
+        >
+        @if (authStore.loading()) {
+          Signing in...
+        } @else {
+          Sign in
+        }
+      </p-button>
+      @if (authStore.error()) {
+        <p class="error-message">
+          {{ authStore.error() }}
+        </p>
+      }
+    </form>  
+  </p-card>
+</section>
